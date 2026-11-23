@@ -15,7 +15,7 @@ Needs [xOBSE](https://github.com/llde/xOBSE) and antialiasing on in the
 Oblivion launcher (any level; 8x looks best). Drop `FoliageAA.dll` and
 `FoliageAA.ini` into `Data\OBSE\Plugins\`. To remove it, delete them.
 
-Works with the plain Direct3D 9 of Windows and with DXVK.
+Works with the plain Direct3D 9 of Windows and with [DXVK](https://github.com/doitsujin/dxvk).
 
 ## What it does
 
@@ -75,7 +75,7 @@ the dither glitters, so supersampling is the default.
 - Supersampling costs the leaf drawing `Passes` times over. In a dense forest
   that can show; `Passes=4` is the first thing to try then.
 - Only the game's own leaf shaders are recognised. A mod that replaces them
-  (Oblivion Reloaded and the like) leaves the trees as that mod draws them.
+  ([Oblivion Reloaded](https://www.nexusmods.com/oblivion/mods/52191) and the like) leaves the trees as that mod draws them.
 - Oblivion 1.2.416 only. The plugin reads the renderer through an address of
   that build and does nothing on any other.
 
