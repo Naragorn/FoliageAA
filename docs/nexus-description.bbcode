@@ -1,0 +1,46 @@
+[size=5][b]FoliageAA[/b][/size]
+
+Tree leaves shimmering in the distance, grass flickering in the wind? FoliageAA smooths their edges for real, in the original Oblivion (2006), on a normal screen and in VR.
+
+[size=4][b]What it does[/b][/size]
+Oblivion draws leaves and grass with a hard cut: every pixel is either leaf or not, blade or not. Far away that flips back and forth as you move, and grass in the wind flickers even when you stand still.
+
+FoliageAA draws each leaf and grass draw a few times, once for each antialiasing sample, so every sample gets its own leaf-or-not decision. That is transparency supersampling, what NVIDIA's driver used to offer for old Direct3D 9 games. The edges come out smooth and stay put when you move. On a monitor it ends the leaf shimmer in the distance; in a VR headset the difference is big.
+
+[MEDIA: the film and the before/after pictures are in the Images and Videos tabs]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]Oblivion 1.2.0.416 (the Steam Game of the Year build is the one tested)
+[*][url=https://www.nexusmods.com/oblivion/mods/37952]xOBSE[/url]
+[*][b]Antialiasing on[/b] in the Oblivion launcher, any level. 4x is enough for the grass, 8x looks best for the leaves. Without antialiasing there is nothing to work with and the plugin does nothing (its log says so).
+[/list]
+Works with Windows' own Direct3D 9 and with DXVK.
+
+[size=4][b]Installing[/b][/size]
+Install it with your mod manager, or copy FoliageAA.dll and FoliageAA.ini into [b]Data/OBSE/Plugins[/b]. To remove it, delete the two files. Nothing else changes.
+
+[size=4][b]Settings[/b][/size]
+In FoliageAA.ini:
+[list]
+[*][b][Main] Enable[/b]: 0 switches the whole plugin off, for comparing.
+[*][b][Leaves] Passes[/b]: how many times a leaf draw goes out, 1 to 8. 8 on 8x antialiasing gives every sample its own decision; 4 halves the cost. [b]Method=off[/b] leaves the trees as the game draws them.
+[*][b][Grass] Passes[/b]: the same for the grass, 4 by default (grass covers much more of the picture). [b]Method=off[/b] draws the grass as the game does.
+[/list]
+FoliageAA.log next to Oblivion.exe says what the plugin found and what it does.
+
+[size=4][b]Cost[/b][/size]
+The leaves and the grass are drawn Passes times over. In a dense forest or a wide meadow that can show in the frame rate; lower the passes then.
+[COST: the frame time without and with, at the release's settings, measured for the release]
+
+[size=4][b]Compatibility[/b][/size]
+Only the game's own leaf and grass shaders are recognised. A mod that replaces them (Oblivion Reloaded and the like) keeps drawing its own, and FoliageAA leaves those draws alone.
+Tested together with [url=https://www.nexusmods.com/oblivion/mods/56559]OBVR[/url], WaterAA and Oblivion Frame Fixes.
+
+[size=4][b]Found a bug?[/b][/size]
+Send FoliageAA.log with a short note on what you saw: the Bugs tab here, or [url=https://github.com/Naragorn/FoliageAA/issues]GitHub issues[/url].
+
+[size=4][b]Source[/b][/size]
+Free and open source (GPL-3.0): [url=https://github.com/Naragorn/FoliageAA]github.com/Naragorn/FoliageAA[/url].
+
+Like it? Buy me a coffee on [url=https://ko-fi.com/somadb]Ko-fi[/url] (somadb is another project of mine; the link goes to me).
