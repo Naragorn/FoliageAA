@@ -24,16 +24,17 @@ ini Debug RecordCropTop=0.24
 ini Debug RecordCropRight=0.76
 ini Debug RecordCropBottom=0.64
 # The capture for the film's numbers and the cost (OBNG's tools/release/beats.py --from film --to end). It counts from
-# the game's start, the save's load in it: at 50 s it began about at the mark film (scout 2026-12-06 16:38), so at 40 s
-# about ten seconds before it, and its 40 s end about 30 s after it; the script waits 18 s past the mark end (film +
+# the game's start, the save's load in it: at 50 s it began about at the mark film (scout 2026-12-06 16:38), at 40 s
+# 18.5 s before it and ended 0.5 s after the mark end (wateraa-film-off 17:01), so 45 s: about 13 s before the film
+# to about 5 s after the end; the script waits 18 s past the mark end (film +
 # 40 s) for the export, as the runner ends the game when the script ends.
 ini Performance Enabled=1
 ini Performance GpuTiming=1
-ini Performance StartAfterSeconds=40
+ini Performance StartAfterSeconds=45
 ini Performance CaptureSeconds=40
 ini Performance MaxRecords=262144
 ini Performance Sampler=0
-expect Performance: capture armed, it starts in 40 seconds
+expect Performance: capture armed, it starts in 45 seconds
 expect Performance: capture 1 started
 expect Performance: export
 reject Performance: export partial
