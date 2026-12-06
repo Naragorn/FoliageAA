@@ -19,6 +19,8 @@ ini Hands Enabled=1
 # artifacts/shadow/foliage-place-scout/20261206-165825, mark y0-level). The first choice, cow Tamriel -13 21 yaw -60,
 # is a walled corner without grass. The film's part of the right eye: 0.40 x 0.40 (1614 x 1350 pixels to the film's
 # 960 x 803), the leaves against the sky above, the grass below.
+# AI off (tai) at the arrival, not 20 s later: the film run of 2026-12-06 17:57 (2x, with FoliageAA) had a spriggan
+# walk up to the rock in those 20 s, in front of the camera on one side of the comparison only.
 ini Debug RecordCropLeft=0.36
 ini Debug RecordCropTop=0.24
 ini Debug RecordCropRight=0.76
@@ -39,8 +41,8 @@ expect Performance: capture 1 started
 expect Performance: export
 reject Performance: export partial
 console-at ready cow Tamriel -20 10
+console-at ready tai
 console-at placed fw 38EEE
-console-at placed tai
 console-at film CloseAllMenus
 
 expect HandScript: finished
