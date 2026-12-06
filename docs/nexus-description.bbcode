@@ -7,7 +7,7 @@ Oblivion draws leaves and grass with a hard cut: every pixel is either leaf or n
 
 FoliageAA draws each leaf and grass draw a few times, once for each antialiasing sample, so every sample gets its own leaf-or-not decision. That is transparency supersampling, what NVIDIA's driver used to offer for old Direct3D 9 games. The edges come out smooth and stay put when you move. On a monitor it ends the leaf shimmer in the distance; in a VR headset the difference is big.
 
-[MEDIA: the film and the before/after pictures are in the Images and Videos tabs]
+The Videos tab shows the same spot without and with FoliageAA, side by side: in VR at 2x and 8x antialiasing, and on a flat screen at 8x. The game scatters its grass anew every time it starts, so the blades are not in the same places on both sides.
 
 [size=4][b]Requirements[/b][/size]
 [list]
@@ -31,7 +31,13 @@ FoliageAA.log next to Oblivion.exe says what the plugin found and what it does.
 
 [size=4][b]Cost[/b][/size]
 The leaves and the grass are drawn Passes times over. In a dense forest or a wide meadow that can show in the frame rate; lower the passes then.
-[COST: the frame time without and with, at the release's settings, measured for the release]
+Measured in a forest with tall grass, each way twice:
+[list]
+[*]VR, 2x antialiasing, Passes 2 and 2: 89 fps without, 88 with.
+[*]VR, 8x antialiasing, Passes 8 and 4: 85 fps without, 26 with.
+[*]Flat screen at 2560 x 1440 with no frame cap, 8x antialiasing, Passes 8 and 4: 153 fps without, 53 with.
+[/list]
+VR at the Pimax Dream Air's picture size (4036 x 3376 an eye) and 90 Hz.
 
 [size=4][b]Compatibility[/b][/size]
 Only the game's own leaf and grass shaders are recognised. A mod that replaces them (Oblivion Reloaded and the like) keeps drawing its own, and FoliageAA leaves those draws alone.

@@ -44,8 +44,28 @@ GPL-3.0: the source is on GitHub; others may use it under the GPL. Credit asked 
 | --- | --- | --- |
 | Before/after crops of the far trees | `artifacts/nexus/FoliageAA-comparison.png`, `-comparison-2.png` (2026-10-08, the leaves only, beta) | old: no grass yet |
 | Animated before/after of the far trees | `artifacts/nexus/FoliageAA-far-trees.gif` (2026-10-08) | old |
-| Film: a slow pan across far trees and grass, without and with, side by side, a crop enlarged | `artifacts/nexus/foliage-pan.mp4` | to make |
-| The cost: frame time without and with at the release's settings (8x antialiasing, Passes 8 and 4) and at 2x with Passes 2 (OBVR's) | in the description | to measure |
+| Films in VR: the same spot without and with, side by side, a part of the right eye (0.40 x 0.40), 21 s: ten still, then a turn of 4.5 degrees a second; at 8x with Passes 8 / 4 and at 2x with 2 / 2 | OBNG `artifacts/release/plugins/FoliageAA/video/foliageaa-8x.mp4`, `foliageaa-2x.mp4` (previews beside them) | made 2026-12-06 |
+| Film on a flat screen, 8x, Passes 8 / 4, capped at 60 fps for the recording | OBNG `.../FoliageAA/video/foliageaa-8x-flat.mp4` | being filmed again 2026-12-06 |
+| The cost: charts | OBNG `.../FoliageAA/charts/cost-8x.png`, `cost-2x.png`, `cost-8x-flat.png` | made 2026-12-06; numbers in the description |
+
+The game scatters its grass anew on every start (read: the grass placement 0x004EA8A0 draws from the C runtime's
+rand(), which RandomInt 0x0047E020 seeds with the time once), so the blades never stand in the same places in two
+runs; the films say so on screen, the description too.
+
+The cost (2026-12-06, OBNG `tools/release/plugin-charts.py`, mark film to mark end, 19 s, without and with in turn,
+each twice; AI off, the head turned by the clock; VR at the Dream Air's size and 90 Hz, flat at 2560 x 1440 uncapped):
+
+| | without | with |
+| --- | --- | --- |
+| VR, 2x, Passes 2 / 2: frames a second | 88.8 | 87.6 |
+| VR, 2x, 2 / 2: the GPU busy | 37 % | 48 % |
+| VR, 2x, 2 / 2: beats missed | 1.2 % | 2.8 % |
+| VR, 8x, Passes 8 / 4: frames a second | 84.6 | 26.2 |
+| VR, 8x, 8 / 4: the GPU busy | 98 % | 100 % |
+| Flat, 8x, 8 / 4: frames a second | 153 | 53 |
+| Flat, 8x, 8 / 4: the slowest 1 % | 83 fps | 41 fps |
+
+Not measured: Passes 2 / 2 at 8x, and 8 / 4 at 2x.
 
 The shimmer shows only in motion; a still shows it poorly and a GIF's 256 colours band the sky. The film is the main
 proof, at a bit rate high enough that the encoder does not smooth the shimmer away (that has to be checked in the
@@ -58,9 +78,9 @@ encoded file, not only in the source).
 
 ## Publishing checklist
 
-- [ ] The film, new pictures with the grass, and the cost (above).
-- [ ] Decided: the release defaults stay Passes 8 / 4 (OBVR ships 2 / 2, and both games play at 2x antialiasing with
-      2 / 2).
+- [x] The films and the cost (above), 2026-12-06; the flat film is being made again; new still pictures with the grass still to choose from the films.
+- [ ] Decided: the release defaults - Passes 8 / 4 costs two thirds of the frame rate at 8x even on a flat screen
+      (153 -> 53 fps), 2 / 2 at 2x about 1 % in VR (table above). Nadi's choice.
 - [ ] Nadi's go for publishing.
 - [ ] Draft created; short description and BBCode pasted; preview checked.
 - [ ] Files, requirements, permissions, media as above.
