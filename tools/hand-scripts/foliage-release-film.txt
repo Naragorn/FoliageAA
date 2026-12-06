@@ -33,7 +33,7 @@ ini Performance StartAfterSeconds=40
 ini Performance CaptureSeconds=40
 ini Performance MaxRecords=262144
 ini Performance Sampler=0
-expect Performance: capture armed, it starts in 50 seconds
+expect Performance: capture armed, it starts in 40 seconds
 expect Performance: capture 1 started
 expect Performance: export
 reject Performance: export partial
