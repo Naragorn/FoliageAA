@@ -58,10 +58,449 @@ head yaw 0
 wait 3
 mark film
 wait 10
-# A tenth of a degree a frame is OBVR's slow turn (water-edge-crawl); half of it, 45 degrees over the ten seconds.
-# No mark here: a mark starts a new film and the runner's picture of the window costs beats.
-head spin 0.05
-wait 11
-head spin 0
+# The turn: 4.5 degrees a second for 11 s (49.5 degrees), a yaw line every 0.05 s - by the clock, not by the frame:
+# `head spin` turns a set angle a frame, so a side at 25 fps turned a quarter as far as one at 90 (FoliageAA's 8x
+# film of 2026-12-06), and the flat game, uncapped, would turn faster than VR. Written by a one-line loop (yaw
+# 0 + 0.225 a step, 220 steps). No mark here: a mark starts a new film and the runner's picture costs beats.
+head yaw 0.225
+wait 0.05
+head yaw 0.450
+wait 0.05
+head yaw 0.675
+wait 0.05
+head yaw 0.900
+wait 0.05
+head yaw 1.125
+wait 0.05
+head yaw 1.350
+wait 0.05
+head yaw 1.575
+wait 0.05
+head yaw 1.800
+wait 0.05
+head yaw 2.025
+wait 0.05
+head yaw 2.250
+wait 0.05
+head yaw 2.475
+wait 0.05
+head yaw 2.700
+wait 0.05
+head yaw 2.925
+wait 0.05
+head yaw 3.150
+wait 0.05
+head yaw 3.375
+wait 0.05
+head yaw 3.600
+wait 0.05
+head yaw 3.825
+wait 0.05
+head yaw 4.050
+wait 0.05
+head yaw 4.275
+wait 0.05
+head yaw 4.500
+wait 0.05
+head yaw 4.725
+wait 0.05
+head yaw 4.950
+wait 0.05
+head yaw 5.175
+wait 0.05
+head yaw 5.400
+wait 0.05
+head yaw 5.625
+wait 0.05
+head yaw 5.850
+wait 0.05
+head yaw 6.075
+wait 0.05
+head yaw 6.300
+wait 0.05
+head yaw 6.525
+wait 0.05
+head yaw 6.750
+wait 0.05
+head yaw 6.975
+wait 0.05
+head yaw 7.200
+wait 0.05
+head yaw 7.425
+wait 0.05
+head yaw 7.650
+wait 0.05
+head yaw 7.875
+wait 0.05
+head yaw 8.100
+wait 0.05
+head yaw 8.325
+wait 0.05
+head yaw 8.550
+wait 0.05
+head yaw 8.775
+wait 0.05
+head yaw 9.000
+wait 0.05
+head yaw 9.225
+wait 0.05
+head yaw 9.450
+wait 0.05
+head yaw 9.675
+wait 0.05
+head yaw 9.900
+wait 0.05
+head yaw 10.125
+wait 0.05
+head yaw 10.350
+wait 0.05
+head yaw 10.575
+wait 0.05
+head yaw 10.800
+wait 0.05
+head yaw 11.025
+wait 0.05
+head yaw 11.250
+wait 0.05
+head yaw 11.475
+wait 0.05
+head yaw 11.700
+wait 0.05
+head yaw 11.925
+wait 0.05
+head yaw 12.150
+wait 0.05
+head yaw 12.375
+wait 0.05
+head yaw 12.600
+wait 0.05
+head yaw 12.825
+wait 0.05
+head yaw 13.050
+wait 0.05
+head yaw 13.275
+wait 0.05
+head yaw 13.500
+wait 0.05
+head yaw 13.725
+wait 0.05
+head yaw 13.950
+wait 0.05
+head yaw 14.175
+wait 0.05
+head yaw 14.400
+wait 0.05
+head yaw 14.625
+wait 0.05
+head yaw 14.850
+wait 0.05
+head yaw 15.075
+wait 0.05
+head yaw 15.300
+wait 0.05
+head yaw 15.525
+wait 0.05
+head yaw 15.750
+wait 0.05
+head yaw 15.975
+wait 0.05
+head yaw 16.200
+wait 0.05
+head yaw 16.425
+wait 0.05
+head yaw 16.650
+wait 0.05
+head yaw 16.875
+wait 0.05
+head yaw 17.100
+wait 0.05
+head yaw 17.325
+wait 0.05
+head yaw 17.550
+wait 0.05
+head yaw 17.775
+wait 0.05
+head yaw 18.000
+wait 0.05
+head yaw 18.225
+wait 0.05
+head yaw 18.450
+wait 0.05
+head yaw 18.675
+wait 0.05
+head yaw 18.900
+wait 0.05
+head yaw 19.125
+wait 0.05
+head yaw 19.350
+wait 0.05
+head yaw 19.575
+wait 0.05
+head yaw 19.800
+wait 0.05
+head yaw 20.025
+wait 0.05
+head yaw 20.250
+wait 0.05
+head yaw 20.475
+wait 0.05
+head yaw 20.700
+wait 0.05
+head yaw 20.925
+wait 0.05
+head yaw 21.150
+wait 0.05
+head yaw 21.375
+wait 0.05
+head yaw 21.600
+wait 0.05
+head yaw 21.825
+wait 0.05
+head yaw 22.050
+wait 0.05
+head yaw 22.275
+wait 0.05
+head yaw 22.500
+wait 0.05
+head yaw 22.725
+wait 0.05
+head yaw 22.950
+wait 0.05
+head yaw 23.175
+wait 0.05
+head yaw 23.400
+wait 0.05
+head yaw 23.625
+wait 0.05
+head yaw 23.850
+wait 0.05
+head yaw 24.075
+wait 0.05
+head yaw 24.300
+wait 0.05
+head yaw 24.525
+wait 0.05
+head yaw 24.750
+wait 0.05
+head yaw 24.975
+wait 0.05
+head yaw 25.200
+wait 0.05
+head yaw 25.425
+wait 0.05
+head yaw 25.650
+wait 0.05
+head yaw 25.875
+wait 0.05
+head yaw 26.100
+wait 0.05
+head yaw 26.325
+wait 0.05
+head yaw 26.550
+wait 0.05
+head yaw 26.775
+wait 0.05
+head yaw 27.000
+wait 0.05
+head yaw 27.225
+wait 0.05
+head yaw 27.450
+wait 0.05
+head yaw 27.675
+wait 0.05
+head yaw 27.900
+wait 0.05
+head yaw 28.125
+wait 0.05
+head yaw 28.350
+wait 0.05
+head yaw 28.575
+wait 0.05
+head yaw 28.800
+wait 0.05
+head yaw 29.025
+wait 0.05
+head yaw 29.250
+wait 0.05
+head yaw 29.475
+wait 0.05
+head yaw 29.700
+wait 0.05
+head yaw 29.925
+wait 0.05
+head yaw 30.150
+wait 0.05
+head yaw 30.375
+wait 0.05
+head yaw 30.600
+wait 0.05
+head yaw 30.825
+wait 0.05
+head yaw 31.050
+wait 0.05
+head yaw 31.275
+wait 0.05
+head yaw 31.500
+wait 0.05
+head yaw 31.725
+wait 0.05
+head yaw 31.950
+wait 0.05
+head yaw 32.175
+wait 0.05
+head yaw 32.400
+wait 0.05
+head yaw 32.625
+wait 0.05
+head yaw 32.850
+wait 0.05
+head yaw 33.075
+wait 0.05
+head yaw 33.300
+wait 0.05
+head yaw 33.525
+wait 0.05
+head yaw 33.750
+wait 0.05
+head yaw 33.975
+wait 0.05
+head yaw 34.200
+wait 0.05
+head yaw 34.425
+wait 0.05
+head yaw 34.650
+wait 0.05
+head yaw 34.875
+wait 0.05
+head yaw 35.100
+wait 0.05
+head yaw 35.325
+wait 0.05
+head yaw 35.550
+wait 0.05
+head yaw 35.775
+wait 0.05
+head yaw 36.000
+wait 0.05
+head yaw 36.225
+wait 0.05
+head yaw 36.450
+wait 0.05
+head yaw 36.675
+wait 0.05
+head yaw 36.900
+wait 0.05
+head yaw 37.125
+wait 0.05
+head yaw 37.350
+wait 0.05
+head yaw 37.575
+wait 0.05
+head yaw 37.800
+wait 0.05
+head yaw 38.025
+wait 0.05
+head yaw 38.250
+wait 0.05
+head yaw 38.475
+wait 0.05
+head yaw 38.700
+wait 0.05
+head yaw 38.925
+wait 0.05
+head yaw 39.150
+wait 0.05
+head yaw 39.375
+wait 0.05
+head yaw 39.600
+wait 0.05
+head yaw 39.825
+wait 0.05
+head yaw 40.050
+wait 0.05
+head yaw 40.275
+wait 0.05
+head yaw 40.500
+wait 0.05
+head yaw 40.725
+wait 0.05
+head yaw 40.950
+wait 0.05
+head yaw 41.175
+wait 0.05
+head yaw 41.400
+wait 0.05
+head yaw 41.625
+wait 0.05
+head yaw 41.850
+wait 0.05
+head yaw 42.075
+wait 0.05
+head yaw 42.300
+wait 0.05
+head yaw 42.525
+wait 0.05
+head yaw 42.750
+wait 0.05
+head yaw 42.975
+wait 0.05
+head yaw 43.200
+wait 0.05
+head yaw 43.425
+wait 0.05
+head yaw 43.650
+wait 0.05
+head yaw 43.875
+wait 0.05
+head yaw 44.100
+wait 0.05
+head yaw 44.325
+wait 0.05
+head yaw 44.550
+wait 0.05
+head yaw 44.775
+wait 0.05
+head yaw 45.000
+wait 0.05
+head yaw 45.225
+wait 0.05
+head yaw 45.450
+wait 0.05
+head yaw 45.675
+wait 0.05
+head yaw 45.900
+wait 0.05
+head yaw 46.125
+wait 0.05
+head yaw 46.350
+wait 0.05
+head yaw 46.575
+wait 0.05
+head yaw 46.800
+wait 0.05
+head yaw 47.025
+wait 0.05
+head yaw 47.250
+wait 0.05
+head yaw 47.475
+wait 0.05
+head yaw 47.700
+wait 0.05
+head yaw 47.925
+wait 0.05
+head yaw 48.150
+wait 0.05
+head yaw 48.375
+wait 0.05
+head yaw 48.600
+wait 0.05
+head yaw 48.825
+wait 0.05
+head yaw 49.050
+wait 0.05
+head yaw 49.275
+wait 0.05
+head yaw 49.500
+wait 0.05
 mark end
 wait 18
