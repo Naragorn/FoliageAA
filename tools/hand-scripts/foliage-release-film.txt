@@ -1,0 +1,34 @@
+# The release film of FoliageAA: the meadow of OBVR's grass scenarios (cow Tamriel -13 21, clear weather), grass in
+# front and trees towards the horizon, the head still for ten seconds (the grass moves in the wind), then turning
+# slowly for ten (the far leaves). Run twice with the same everything, FoliageAA on and off ([Main] Enable in
+# FoliageAA.ini), filmed from the mark film (OBNG's tools/measure-fight.sh RECORD=, the harness's --record); the two
+# films side by side with OBNG's tools/release/make-video.py. Save OBVRHarnessMOO, the Windows mod list, OBVR and OBNG as
+# played, the release's FoliageAA.ini (Passes 8 and 4) and 8x antialiasing (Oblivion.ini iMultiSample=8).
+#   SCENARIO=../FoliageAA/tools/hand-scripts/foliage-release-film.txt SAVE=OBVRHarnessMOO HZ=90 RECORD=22 \
+#     GAME_INI="Display:iMultiSample=8" PLUGIN_FILES="FoliageAA.ini=<the release INI, or one with Enable=0>" \
+#     tools/measure-fight.sh <name>      (from ../OBNG)
+
+ini Hands Enabled=1
+console-at ready cow Tamriel -13 21
+console-at placed fw 38EEE
+console-at film CloseAllMenus
+
+expect HandScript: finished
+reject HandScript: WARNING
+
+wait 12
+mark ready
+wait 20
+mark placed
+wait 6
+head pitch -4
+head yaw -60
+wait 3
+mark film
+wait 10
+head spin 0.05
+mark turn
+wait 10
+head spin 0
+wait 1
+mark end
