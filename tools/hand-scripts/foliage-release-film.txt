@@ -8,9 +8,38 @@
 #     GAME_INI="Display:iMultiSample=8" PLUGIN_FILES="FoliageAA.ini=<the release INI, or one with Enable=0>" \
 #     tools/measure-fight.sh <name>      (from ../OBNG)
 
+ini Render SinglePassStereo=1
+ini SelfCheck ShowPanel=0
+ini Render GameResolutionWidth=4036
+ini Render GameResolutionHeight=3376
+expect Single-pass stereo: OBNG took the eyes ok (0)
 ini Hands Enabled=1
-console-at ready cow Tamriel -13 21
+# The place (2026-12-06): OBVR's grass place (grass-overlap.txt, cow Tamriel -20 10, tai so no one walks in), the head
+# level to the north - tall grass, a path, rocks and trees with their leaves against the sky (scout
+# artifacts/shadow/foliage-place-scout/20261206-165825, mark y0-level). The first choice, cow Tamriel -13 21 yaw -60,
+# is a walled corner without grass. The film's part of the right eye: 0.40 x 0.40 (1614 x 1350 pixels to the film's
+# 960 x 803), the leaves against the sky above, the grass below.
+ini Debug RecordCropLeft=0.36
+ini Debug RecordCropTop=0.24
+ini Debug RecordCropRight=0.76
+ini Debug RecordCropBottom=0.64
+# The capture for the film's numbers and the cost (OBNG's tools/release/beats.py --from film --to end). It counts from
+# the game's start, the save's load in it: at 50 s it began about at the mark film (scout 2026-12-06 16:38), so at 40 s
+# about ten seconds before it, and its 40 s end about 30 s after it; the script waits 18 s past the mark end (film +
+# 40 s) for the export, as the runner ends the game when the script ends.
+ini Performance Enabled=1
+ini Performance GpuTiming=1
+ini Performance StartAfterSeconds=40
+ini Performance CaptureSeconds=40
+ini Performance MaxRecords=262144
+ini Performance Sampler=0
+expect Performance: capture armed, it starts in 50 seconds
+expect Performance: capture 1 started
+expect Performance: export
+reject Performance: export partial
+console-at ready cow Tamriel -20 10
 console-at placed fw 38EEE
+console-at placed tai
 console-at film CloseAllMenus
 
 expect HandScript: finished
@@ -21,14 +50,15 @@ mark ready
 wait 20
 mark placed
 wait 6
-head pitch -4
-head yaw -60
+head pitch -5
+head yaw 0
 wait 3
 mark film
 wait 10
+# A tenth of a degree a frame is OBVR's slow turn (water-edge-crawl); half of it, 45 degrees over the ten seconds.
+# No mark here: a mark starts a new film and the runner's picture of the window costs beats.
 head spin 0.05
-mark turn
-wait 10
+wait 11
 head spin 0
-wait 1
 mark end
+wait 18
