@@ -2,8 +2,12 @@
 
 Everything the upload form asks for (the layout of OBNG's `docs/nexusmods-page.md`). The description is BBCode in
 `docs/nexus-description.bbcode` (rewritten 2026-12-06 from the Markdown text of 2026-11-03). Version 1.0 = plugin
-version 2 (the leaves since October, the grass since 2026-11-03); the code has not changed since `5ce8b4d`, so
-`dist/FoliageAA-1.0.zip` of 2026-11-03 is still the release. Nothing is published yet - the checklist at the end
+version 2 (the leaves since October, the grass since 2026-11-03); the code has not changed since `5ce8b4d`.
+`dist/FoliageAA-1.0.zip` was packed again on 2026-12-07 with the INI's new defaults (Passes 2 / 2) and the README of
+now; the DLL in it is the one of 2026-11-03 (md5 0c62c77d02fee58c44cf6f04720fe1cc), the one the films and the cost
+were measured with. The Windows game's copy (409ac7b8...) differs from it only in the two build time stamps (8 bytes,
+cmp 2026-12-07). The code's own fallback without an INI stays 8 / 4, so the DLL stays the measured one. The zip of
+2026-11-03 is kept as `dist/old/FoliageAA-1.0-2026-11-03.zip`. Nothing is published yet - the checklist at the end
 says what is open.
 
 ## General
@@ -83,8 +87,10 @@ encoded file, not only in the source).
 ## Publishing checklist
 
 - [x] The films and the cost (above), 2026-12-06, the flat films and flat 2x 2026-12-07; new still pictures with the grass still to choose from the films.
-- [ ] Decided: the release defaults - Passes 8 / 4 costs two thirds of the frame rate at 8x even on a flat screen
-      (153 -> 53 fps), 2 / 2 at 2x about 1 % in VR and nothing measurable flat (table above). Nadi's choice.
+- [x] Decided: the release defaults are Passes 2 / 2 for now (Nadi 2026-12-07; 8 / 4 costs two thirds of the frame
+      rate at 8x even on a flat screen, 153 -> 53 fps; 2 / 2 at 2x about 1 % in VR and nothing measurable flat).
+      FoliageAA.ini, README, description and zip say so since 2026-12-07.
+- [ ] Optional: the cost of the default 2 / 2 at 8x, not measured yet (6 runs, about 25 minutes).
 - [ ] Nadi's go for publishing.
 - [ ] Draft created; short description and BBCode pasted; preview checked.
 - [ ] Files, requirements, permissions, media as above.

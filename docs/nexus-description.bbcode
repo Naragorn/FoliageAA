@@ -5,15 +5,15 @@ Tree leaves shimmering in the distance, grass flickering in the wind? FoliageAA 
 [size=4][b]What it does[/b][/size]
 Oblivion draws leaves and grass with a hard cut: every pixel is either leaf or not, blade or not. Far away that flips back and forth as you move, and grass in the wind flickers even when you stand still.
 
-FoliageAA draws each leaf and grass draw a few times, once for each antialiasing sample, so every sample gets its own leaf-or-not decision. That is transparency supersampling, what NVIDIA's driver used to offer for old Direct3D 9 games. The edges come out smooth and stay put when you move. On a monitor it ends the leaf shimmer in the distance; in a VR headset the difference is big.
+FoliageAA draws each leaf and grass draw a few times, each time for other antialiasing samples, so an edge gets several leaf-or-not decisions instead of one. That is transparency supersampling, what NVIDIA's driver used to offer for old Direct3D 9 games. The edges come out smooth and stay put when you move. On a monitor it ends the leaf shimmer in the distance; in a VR headset the difference is big.
 
-The Videos tab shows the same spot without and with FoliageAA, side by side: in VR and on a flat screen, each at 2x and 8x antialiasing. The game scatters its grass anew every time it starts, so the blades are not in the same places on both sides.
+The Videos tab shows the same spot without and with FoliageAA, side by side: in VR and on a flat screen, at 2x antialiasing with the default 2 passes, and at 8x with 8 passes for the leaves and 4 for the grass. The game scatters its grass anew every time it starts, so the blades are not in the same places on both sides.
 
 [size=4][b]Requirements[/b][/size]
 [list]
 [*]Oblivion 1.2.0.416 (the Steam Game of the Year build is the one tested)
 [*][url=https://www.nexusmods.com/oblivion/mods/37952]xOBSE[/url]
-[*][b]Antialiasing on[/b] in the Oblivion launcher, any level. 4x is enough for the grass, 8x looks best for the leaves. Without antialiasing there is nothing to work with and the plugin does nothing (its log says so).
+[*][b]Antialiasing on[/b] in the Oblivion launcher, any level. Without antialiasing there is nothing to work with and the plugin does nothing (its log says so).
 [/list]
 Works with Windows' own Direct3D 9 and with DXVK.
 
@@ -24,18 +24,18 @@ Install it with your mod manager, or copy FoliageAA.dll and FoliageAA.ini into [
 In FoliageAA.ini:
 [list]
 [*][b][Main] Enable[/b]: 0 switches the whole plugin off, for comparing.
-[*][b][Leaves] Passes[/b]: how many times a leaf draw goes out, 1 to 8. 8 on 8x antialiasing gives every sample its own decision; 4 halves the cost. [b]Method=off[/b] leaves the trees as the game draws them.
-[*][b][Grass] Passes[/b]: the same for the grass, 4 by default (grass covers much more of the picture). [b]Method=off[/b] draws the grass as the game does.
+[*][b][Leaves] Passes[/b]: how many times a leaf draw goes out, 1 to 8, 2 by default. Each pass adds a decision, up to the antialiasing level: 8 passes on 8x look best and cost the most. [b]Method=off[/b] leaves the trees as the game draws them.
+[*][b][Grass] Passes[/b]: the same for the grass, 2 by default. [b]Method=off[/b] draws the grass as the game does.
 [/list]
 FoliageAA.log next to Oblivion.exe says what the plugin found and what it does.
 
 [size=4][b]Cost[/b][/size]
-The leaves and the grass are drawn Passes times over. In a dense forest or a wide meadow that can show in the frame rate; lower the passes then.
+The leaves and the grass are drawn Passes times over. The default 2 passes cost little. At 8x antialiasing with 8 passes for the leaves and 4 for the grass, a forest lost about two thirds of its frame rate.
 Measured in a forest with tall grass, each way twice:
 [list]
-[*]VR, 2x antialiasing, Passes 2 and 2: 89 fps without, 88 with.
+[*]VR, 2x antialiasing, Passes 2 and 2 (the default): 89 fps without, 88 with.
 [*]VR, 8x antialiasing, Passes 8 and 4: 85 fps without, 26 with.
-[*]Flat screen at 2560 x 1440 with no frame cap, 2x antialiasing, Passes 2 and 2: 174 fps without, 176 with.
+[*]Flat screen at 2560 x 1440 with no frame cap, 2x antialiasing, Passes 2 and 2 (the default): 174 fps without, 176 with.
 [*]Flat screen at 2560 x 1440 with no frame cap, 8x antialiasing, Passes 8 and 4: 153 fps without, 53 with.
 [/list]
 VR at the Pimax Dream Air's picture size (4036 x 3376 an eye) and 90 Hz.
