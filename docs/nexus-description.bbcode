@@ -7,7 +7,7 @@ Oblivion draws leaves and grass with a hard cut: every pixel is either leaf or n
 
 FoliageAA draws each leaf and grass draw a few times, once for each antialiasing sample, so every sample gets its own leaf-or-not decision. That is transparency supersampling, what NVIDIA's driver used to offer for old Direct3D 9 games. The edges come out smooth and stay put when you move. On a monitor it ends the leaf shimmer in the distance; in a VR headset the difference is big.
 
-The Videos tab shows the same spot without and with FoliageAA, side by side: in VR at 2x and 8x antialiasing, and on a flat screen at 8x. The game scatters its grass anew every time it starts, so the blades are not in the same places on both sides.
+The Videos tab shows the same spot without and with FoliageAA, side by side: in VR and on a flat screen, each at 2x and 8x antialiasing. The game scatters its grass anew every time it starts, so the blades are not in the same places on both sides.
 
 [size=4][b]Requirements[/b][/size]
 [list]
@@ -35,6 +35,7 @@ Measured in a forest with tall grass, each way twice:
 [list]
 [*]VR, 2x antialiasing, Passes 2 and 2: 89 fps without, 88 with.
 [*]VR, 8x antialiasing, Passes 8 and 4: 85 fps without, 26 with.
+[*]Flat screen at 2560 x 1440 with no frame cap, 2x antialiasing, Passes 2 and 2: 174 fps without, 176 with.
 [*]Flat screen at 2560 x 1440 with no frame cap, 8x antialiasing, Passes 8 and 4: 153 fps without, 53 with.
 [/list]
 VR at the Pimax Dream Air's picture size (4036 x 3376 an eye) and 90 Hz.
