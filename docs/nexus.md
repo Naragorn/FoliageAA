@@ -2,11 +2,15 @@
 
 Everything the upload form asks for (the layout of OBNG's `docs/nexusmods-page.md`). The description is BBCode in
 `docs/nexus-description.bbcode` (rewritten 2026-12-06 from the Markdown text of 2026-11-03). Version 1.0 = plugin
-version 2 (the leaves since October, the grass since 2026-11-03); the code has not changed since `5ce8b4d`.
-`dist/FoliageAA-1.0.zip` was packed again on 2026-12-07 with the INI's new defaults (Passes 2 / 2) and the README of
-now; the DLL in it is the one of 2026-11-03 (md5 0c62c77d02fee58c44cf6f04720fe1cc), the one the films and the cost
-were measured with. The Windows game's copy (409ac7b8...) differs from it only in the two build time stamps (8 bytes,
-cmp 2026-12-07). The code's own fallback without an INI stays 8 / 4, so the DLL stays the measured one. The zip of
+version 2 (the leaves since October, the grass since 2026-11-03).
+
+`dist/FoliageAA-1.0.zip` was packed again on 2026-12-07: Passes 2 / 2 is the default in the INI and in the code (the
+fallback when the INI names no passes, Nadi 2026-12-07), the README of now, and a DLL built on Linux with clang-cl
+(`tools/build-linux.sh`, md5 bedc17ed9ea2123e6e3d18625cee560d), deployed to both games the same day. Checked in one VR
+run at 8x with an INI without the Passes keys (OBNG `artifacts/shadow/foliage-release-film/20261207-121359/`,
+FoliageAA.log: "Passes=2 ... GrassPasses=2", the first leaf and grass draws "2 passes on a 8-sample target", the
+scenario PASS). The films and the cost were measured with the MSVC build of 2026-11-03 (md5 0c62c77d, the same code
+but for the fallback; the Windows game's copy 409ac7b8 differed from it only in two build time stamps). The zip of
 2026-11-03 is kept as `dist/old/FoliageAA-1.0-2026-11-03.zip`. Nothing is published yet - the checklist at the end
 says what is open.
 
@@ -89,8 +93,9 @@ encoded file, not only in the source).
 - [x] The films and the cost (above), 2026-12-06, the flat films and flat 2x 2026-12-07; new still pictures with the grass still to choose from the films.
 - [x] Decided: the release defaults are Passes 2 / 2 for now (Nadi 2026-12-07; 8 / 4 costs two thirds of the frame
       rate at 8x even on a flat screen, 153 -> 53 fps; 2 / 2 at 2x about 1 % in VR and nothing measurable flat).
-      FoliageAA.ini, README, description and zip say so since 2026-12-07.
-- [ ] Optional: the cost of the default 2 / 2 at 8x, not measured yet (6 runs, about 25 minutes).
+      FoliageAA.ini, the code's fallback, README, description and zip say so since 2026-12-07.
+- [ ] Optional: the cost of the default 2 / 2 at 8x, not measured (A B A B). One check run gave 54.8 fps in VR
+      (2026-12-07 12:14, a single run with the Linux build, no round without - a hint, not a number for the page).
 - [ ] Nadi's go for publishing.
 - [ ] Draft created; short description and BBCode pasted; preview checked.
 - [ ] Files, requirements, permissions, media as above.

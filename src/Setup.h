@@ -25,12 +25,12 @@ struct Options {
 	// glittered on hair up close (2026-10-08).
 	bool coverage = false;
 	LeafMethod leafMethod = LeafMethod::Supersample;
-	int passes = 8;  // supersampling passes asked for (1..8)
+	int passes = kDefaultLeafPasses;  // supersampling passes asked for (1..8)
 	// [Grass] Method=supersample and Passes: the grass draws in passes as
 	// the leaves (Supersample.h, PlanGrassDraw). Off: the grass as the game
 	// draws it.
 	bool grassSupersample = true;
-	int grassPasses = 4;
+	int grassPasses = kDefaultGrassPasses;
 	// Coverage method only:
 	bool sharpenLeaves = true;
 	// Below 0: the threshold follows the engine's D3DRS_ALPHAREF at each

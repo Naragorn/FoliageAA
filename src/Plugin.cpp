@@ -102,7 +102,7 @@ bool ReadSettings(foliageaa::Settings* settings) {
 		Log("[Leaves] Method=%s in the INI is not supersample, coverage or off - using supersample", method);
 		settings->leafMethod = foliageaa::LeafMethod::Supersample;
 	}
-	settings->passes = GetPrivateProfileIntA("Leaves", "Passes", 8, path);
+	settings->passes = GetPrivateProfileIntA("Leaves", "Passes", foliageaa::kDefaultLeafPasses, path);
 	if (settings->passes < 1) {
 		settings->passes = 1;
 	}
@@ -119,7 +119,7 @@ bool ReadSettings(foliageaa::Settings* settings) {
 		Log("[Grass] Method=%s in the INI is not supersample or off - using supersample", grassMethod);
 		settings->grassSupersample = true;
 	}
-	settings->grassPasses = GetPrivateProfileIntA("Grass", "Passes", 4, path);
+	settings->grassPasses = GetPrivateProfileIntA("Grass", "Passes", foliageaa::kDefaultGrassPasses, path);
 	if (settings->grassPasses < 1) {
 		settings->grassPasses = 1;
 	}

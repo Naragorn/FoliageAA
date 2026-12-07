@@ -102,6 +102,13 @@ bool TargetIsMultisampled(uint32_t multiSampleType, uint32_t multiSampleQuality)
 // How the leaves are antialiased: the supersampling passes (Supersample.h)
 // or coverage with the sharpened shader (ShaderPatch.h).
 enum class LeafMethod { Supersample, Coverage, Off };
+
+// The supersampling passes when the INI does not name them ([Leaves] Passes,
+// [Grass] Passes): two each (Nadi 2026-12-07). At 2x antialiasing that is a
+// pass a sample; 8 leaf and 4 grass passes at 8x had cost two thirds of the
+// frame rate.
+constexpr int kDefaultLeafPasses = 2;
+constexpr int kDefaultGrassPasses = 2;
 // Case-insensitive "supersample", "coverage" or "off"; false and *out
 // untouched for anything else.
 bool ParseLeafMethod(const char* text, LeafMethod* out);

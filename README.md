@@ -95,6 +95,11 @@ ctest --test-dir build
 
 Two of the tests create a real Direct3D 9 device on the build machine.
 
+On Linux, `tools/build-linux.sh` builds the DLL with clang-cl and lld-link
+against a Windows SDK laid out by [xwin](https://github.com/Jake-Shadle/xwin)
+(`cmake/toolchain-linux-clang-cl.cmake` says how to set it up), after running
+the tests that need no Windows natively (`tests/CMakeLists.txt`).
+
 ## License
 
 GPL-3.0, see LICENSE.

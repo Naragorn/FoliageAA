@@ -127,6 +127,9 @@ void TestLoadNoIni() {
 	Check(fake.registrations == 1 && foliageaa::LoadedSettings().enable &&
 	          foliageaa::LoadedSettings().mode == Mode::Auto,
 	      "no INI: defaults, registered");
+	// The release default (Nadi 2026-12-07): two passes for the leaves and two for the grass.
+	Check(foliageaa::LoadedSettings().passes == 2 && foliageaa::LoadedSettings().grassPasses == 2,
+	      "no INI: 2 leaf passes, 2 grass passes");
 }
 
 void TestLoadNoMessaging() {
@@ -145,7 +148,7 @@ void TestLoadOk() {
 	foliageaa::ResetForTest();
 	Check(foliageaa::Load(kGame, kFakeHost), "Load true");
 	Check(fake.registrations == 1 &&
-	          fake.Logged("Waiting for the game to initialize (Mode=nvidia, Coverage=0, Leaves=supersample, Passes=8, Grass=supersample, GrassPasses=4, SharpenLeaves=1, Threshold=engine, Steepness=4.0, DumpShaders=0)"),
+	          fake.Logged("Waiting for the game to initialize (Mode=nvidia, Coverage=0, Leaves=supersample, Passes=2, Grass=supersample, GrassPasses=2, SharpenLeaves=1, Threshold=engine, Steepness=4.0, DumpShaders=0)"),
 	      "registered with the INI's settings");
 	Check(foliageaa::LoadedSettings().mode == Mode::Nvidia, "settings kept for the message");
 }
@@ -181,14 +184,16 @@ void TestMessageDevice() {
 	fake.iniSettings.dumpShaders = true;
 	fake.iniSettings.coverage = true;
 	fake.iniSettings.leafMethod = foliageaa::LeafMethod::Coverage;
-	fake.iniSettings.passes = 2;
+	fake.iniSettings.passes = 4;  // not the defaults, so the INI's values are what arrives
+	fake.iniSettings.grassPasses = 8;
 	g_fake = &fake;
 	foliageaa::ResetForTest();
 	foliageaa::Load(kGame, kFakeHost);
 	foliageaa::OnMessage(foliageaa::kMessageGameInitialized, kFakeHost);
 	Check(fake.setups == 1 && fake.setupDevice == &fake && fake.setupSettings.mode == Mode::Amd &&
 	          !fake.setupSettings.sharpenLeaves && fake.setupSettings.threshold == 0.3f &&
-	          fake.setupSettings.steepness == 9.0f && fake.setupSettings.dumpShaders && fake.setupSettings.coverage && fake.setupSettings.leafMethod == foliageaa::LeafMethod::Coverage && fake.setupSettings.passes == 2,
+	          fake.setupSettings.steepness == 9.0f && fake.setupSettings.dumpShaders && fake.setupSettings.coverage && fake.setupSettings.leafMethod == foliageaa::LeafMethod::Coverage && fake.setupSettings.passes == 4 &&
+	          fake.setupSettings.grassPasses == 8,
 	      "device: setup with the INI's settings");
 	Check(fake.Logged("Game initialized, device"), "device logged");
 	// A repeat does nothing.

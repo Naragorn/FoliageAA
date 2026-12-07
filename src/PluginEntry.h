@@ -50,10 +50,10 @@ struct Settings {
 	// method the sharpening (ShaderPatch.h); threshold below 0 means
 	// "follow the engine's alpha reference".
 	LeafMethod leafMethod = LeafMethod::Supersample;
-	int passes = 8;
+	int passes = kDefaultLeafPasses;
 	// [Grass]: Method (supersample or off) and Passes.
 	bool grassSupersample = true;
-	int grassPasses = 4;
+	int grassPasses = kDefaultGrassPasses;
 	bool sharpenLeaves = true;
 	float threshold = -1.0f;
 	float steepness = 4.0f;
