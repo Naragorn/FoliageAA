@@ -54,7 +54,7 @@ GPL-3.0: the source is on GitHub; others may use it under the GPL. Credit asked 
 | Animated before/after of the far trees | `artifacts/nexus/FoliageAA-far-trees.gif` (2026-10-08) | old |
 | Films in VR: the same spot without and with, side by side, a part of the right eye (0.40 x 0.40), 21 s: ten still, then a turn of 4.5 degrees a second; at 8x with Passes 8 / 4 and at 2x with 2 / 2 | OBNG `artifacts/release/plugins/FoliageAA/video/foliageaa-8x.mp4`, `foliageaa-2x.mp4` (previews beside them) | made 2026-12-06 |
 | Films on a flat screen, the whole 2560 x 1440 window held at 60 fps for the recording, 21 s: at 8x with Passes 8 / 4 and at 2x with 2 / 2 | OBNG `.../FoliageAA/video/foliageaa-8x-flat.mp4`, `foliageaa-2x-flat.mp4` (previews beside them) | made 2026-12-07 (the 8x runs 2026-12-06 20:55, the 2x 2026-12-07 09:53) |
-| The cost: charts | OBNG `.../FoliageAA/charts/cost-8x.png`, `cost-2x.png`, `cost-8x-flat.png`, `cost-2x-flat.png` | made 2026-12-06, flat 2x 2026-12-07; numbers in the description |
+| The cost: charts | OBNG `.../FoliageAA/charts/cost-8x.png`, `cost-2x.png`, `cost-8x-default.png`, `cost-8x-flat.png`, `cost-2x-flat.png`, `cost-8x-default-flat.png` | made 2026-12-06, flat 2x 2026-12-07; numbers in the description |
 
 The game scatters its grass anew on every start (read: the grass placement 0x004EA8A0 draws from the C runtime's
 rand(), which RandomInt 0x0047E020 seeds with the time once), so the blades never stand in the same places in two
@@ -68,15 +68,23 @@ each twice; AI off, the head turned by the clock; VR at the Dream Air's size and
 | VR, 2x, Passes 2 / 2: frames a second | 88.8 | 87.6 |
 | VR, 2x, 2 / 2: the GPU busy | 37 % | 48 % |
 | VR, 2x, 2 / 2: beats missed | 1.2 % | 2.8 % |
+| VR, 8x, Passes 2 / 2 (the default): frames a second | 77.6 | 57.7 |
+| VR, 8x, 2 / 2: the GPU busy | 92 % | 97 % |
+| VR, 8x, 2 / 2: beats missed | 16 % | 56 % |
 | VR, 8x, Passes 8 / 4: frames a second | 84.6 | 26.2 |
 | VR, 8x, 8 / 4: the GPU busy | 98 % | 100 % |
 | Flat, 8x, 8 / 4: frames a second | 153 | 53 |
 | Flat, 8x, 8 / 4: the slowest 1 % | 83 fps | 41 fps |
+| Flat, 8x, Passes 2 / 2 (the default): frames a second | 165 | 133 |
+| Flat, 8x, 2 / 2: the GPU busy | 72 % | 100 % |
+| Flat, 8x, 2 / 2: the slowest 1 % | 93 fps | 83 fps |
 | Flat, 2x, Passes 2 / 2: frames a second | 174 | 176 |
 | Flat, 2x, 2 / 2: the GPU busy | 37 % | 53 % |
 | Flat, 2x, 2 / 2: the slowest 1 % | 103 fps | 111 fps |
 
-Not measured: Passes 2 / 2 at 8x, and 8 / 4 at 2x. The flat rounds without FoliageAA vary a lot (8x: 131 and 176 fps,
+The 8x rows with 2 / 2 are of 2026-12-07 12:21-12:40 and 2026-12-08 09:06 (OBNG block-p7, the clang-cl DLL bedc17ed; the
+other rows the MSVC DLL). Their rounds vary: VR with 51.5 and 63.9 fps, without 79.6 and 75.6 (84.6 on 2026-12-06);
+flat with 120 and 147 (the second after a reboot). Not measured: 8 / 4 at 2x. The flat rounds without FoliageAA vary a lot (8x: 131 and 176 fps,
 2x: 157 and 192); why is not checked (a guess: the grass, scattered anew each start).
 
 The shimmer shows only in motion; a still shows it poorly and a GIF's 256 colours band the sky. The film is the main
@@ -94,8 +102,7 @@ encoded file, not only in the source).
 - [x] Decided: the release defaults are Passes 2 / 2 for now (Nadi 2026-12-07; 8 / 4 costs two thirds of the frame
       rate at 8x even on a flat screen, 153 -> 53 fps; 2 / 2 at 2x about 1 % in VR and nothing measurable flat).
       FoliageAA.ini, the code's fallback, README, description and zip say so since 2026-12-07.
-- [ ] Optional: the cost of the default 2 / 2 at 8x, not measured (A B A B). One check run gave 54.8 fps in VR
-      (2026-12-07 12:14, a single run with the Linux build, no round without - a hint, not a number for the page).
+- [x] The cost of the default 2 / 2 at 8x (2026-12-07/08): VR 77.6 -> 57.7 fps, flat 165 -> 133; charts cost-8x-default.png, cost-8x-default-flat.png.
 - [ ] Nadi's go for publishing.
 - [ ] Draft created; short description and BBCode pasted; preview checked.
 - [ ] Files, requirements, permissions, media as above.
