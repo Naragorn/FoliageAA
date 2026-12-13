@@ -1,17 +1,21 @@
 # FoliageAA - the Nexus page
 
 Everything the upload form asks for (the layout of OBNG's `docs/nexusmods-page.md`). The description is BBCode in
-`docs/nexus-description.bbcode` (rewritten 2026-12-06 from the Markdown text of 2026-11-03). Version 1.0 = plugin
-version 2 (the leaves since October, the grass since 2026-11-03).
+`docs/nexus-description.bbcode` (rewritten 2026-12-06 from the Markdown text of 2026-11-03). Version 1.1 = plugin
+version 2 (the leaves since October, the grass since 2026-11-03), with Passes 2 / 2 as the default. Version 1.0 is the
+GitHub release v1.0 of 2026-11-03 (sha256 44a45bb1..., `dist/FoliageAA-1.0.zip`), which has the earlier defaults; the
+package of 2026-12-07 was first packed under the same name and is 1.1 since 2026-12-13 (Nadi: "joo 1.1 dann"), the
+same bytes under the new name. The plugin's own number in the DLL stays 2: the DLL is the one played and bundled
+with OBVR 0.3 (sha256 15e0bcc5...), and a rebuild for the number alone would be an unplayed one.
 
-`dist/FoliageAA-1.0.zip` was packed again on 2026-12-07: Passes 2 / 2 is the default in the INI and in the code (the
+`dist/FoliageAA-1.1.zip` (sha256 cea30134...) was packed on 2026-12-07: Passes 2 / 2 is the default in the INI and in the code (the
 fallback when the INI names no passes, Nadi 2026-12-07), the README of now, and a DLL built on Linux with clang-cl
 (`tools/build-linux.sh`, md5 bedc17ed9ea2123e6e3d18625cee560d), deployed to both games the same day. Checked in one VR
 run at 8x with an INI without the Passes keys (OBNG `artifacts/shadow/foliage-release-film/20261207-121359/`,
 FoliageAA.log: "Passes=2 ... GrassPasses=2", the first leaf and grass draws "2 passes on a 8-sample target", the
 scenario PASS). The films and the cost were measured with the MSVC build of 2026-11-03 (md5 0c62c77d, the same code
 but for the fallback; the Windows game's copy 409ac7b8 differed from it only in two build time stamps). The zip of
-2026-11-03 is kept as `dist/old/FoliageAA-1.0-2026-11-03.zip`. Nothing is published yet - the checklist at the end
+2026-11-03 is kept as `dist/old/FoliageAA-1.0-2026-11-03.zip`. Nothing is published on Nexus yet - the checklist at the end
 says what is open.
 
 ## General
@@ -22,7 +26,7 @@ says what is open.
 | Name | `FoliageAA` |
 | Category | Visuals and Graphics |
 | Language | English |
-| Version | 1.0 |
+| Version | 1.1 |
 | Author | Naragorn |
 | Classification | not adult |
 
@@ -34,7 +38,7 @@ files touched.
 
 ## Files tab
 
-`FoliageAA-1.0.zip` with `OBSE\Plugins\FoliageAA.dll`, `FoliageAA.ini`, the
+`FoliageAA-1.1.zip` with `OBSE\Plugins\FoliageAA.dll`, `FoliageAA.ini`, the
 license and a README as text - Data-relative, so mod managers place it.
 
 ## Requirements tab
@@ -93,6 +97,7 @@ encoded file, not only in the source).
 
 ## Changelog
 
+- 1.1 (2026-12-07): 2 passes for the leaves and 2 for the grass by default, in the INI and when the INI names none.
 - 1.0 (2026-11-03): the grass supersampled like the leaves; the toggle key
   of the beta removed.
 
